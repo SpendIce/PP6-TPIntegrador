@@ -372,9 +372,11 @@ desde la sesión principal del celular, al estilo de WhatsApp:
   `DB_NAME`, `DB_USER`, `DB_PASSWORD`).
 - Alternativa sin Docker: el perfil `hsqldb` (`application-hsqldb.yml`) conecta
   con un servidor HSQLDB local (`jdbc:hsqldb:hsql://localhost:9001/xdb`, `sa`,
-  sin contraseña) levantado con `./gradlew hsqldbServer`. Flyway 11 no soporta
-  HSQLDB: el esquema equivalente vive en `db/hsqldb/schema.sql` y lo aplica
-  `spring.sql.init`, con `flyway` deshabilitado y `ddl-auto=none` en el perfil.
+  sin contraseña) levantado con `./gradlew hsqldbServer`. En el perfil Flyway
+  está deshabilitado: el esquema equivalente vive en `db/hsqldb/schema.sql`
+  (traducción manual de las migraciones) y lo aplica `spring.sql.init`, con
+  `ddl-auto=none`. Usar el módulo `flyway-database-hsqldb` no se probó
+  (ADR 0005).
 - Pruebas de integración: Testcontainers levanta `postgres:16.4-alpine`
   en tres grupos de contextos. `LinkApiHttpTest`,
   `ConcurrenciaHttpTest`, `CuentaServiceConcurrenciaTest`,

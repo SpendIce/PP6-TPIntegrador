@@ -69,9 +69,10 @@ La tarea `hsqldbServer` persiste la base en `hsqldb-data/` (ignorada por
 git; borrarla para empezar de cero) y la apaga con `Ctrl+C`. El perfil
 `hsqldb` fija el datasource `jdbc:hsqldb:hsql://localhost:9001/xdb`,
 usuario `sa`, contraseña vacía (`application-hsqldb.yml`) y crea el
-esquema desde `db/hsqldb/schema.sql` con `spring.sql.init` — Flyway 11
-ya no soporta HSQLDB, así que en este perfil no corre Flyway ni
-`ddl-auto=validate`.
+esquema desde `db/hsqldb/schema.sql` con `spring.sql.init`, una
+traducción manual de las migraciones. En este perfil Flyway está
+deshabilitado y no corre `ddl-auto=validate`; usar el módulo
+`flyway-database-hsqldb` no se probó (ver ADR 0005).
 
 ### Opción B: PostgreSQL con Docker
 
@@ -472,9 +473,11 @@ vencimiento. `ddl-auto=validate`: el esquema solo evoluciona por
 migraciones.
 
 El perfil `hsqldb` crea el mismo esquema traducido desde
-`src/main/resources/db/hsqldb/schema.sql` vía `spring.sql.init`
-(Flyway 11 no soporta HSQLDB): `VARCHAR(8192)` en lugar de `TEXT` y
-`TIMESTAMP` en lugar de `TIMESTAMPTZ`.
+`src/main/resources/db/hsqldb/schema.sql` vía `spring.sql.init`, una
+traducción manual de las migraciones con Flyway deshabilitado en ese
+perfil (el módulo `flyway-database-hsqldb` no se probó, ver ADR 0005):
+`VARCHAR(8192)` en lugar de `TEXT` y `TIMESTAMP` en lugar de
+`TIMESTAMPTZ`.
 
 ## Estructura del repositorio
 
