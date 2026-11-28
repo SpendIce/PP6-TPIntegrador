@@ -34,6 +34,26 @@ según el shell (PowerShell: `$env:DB_PORT="55432"`; CMD: `set DB_PORT=55432`).
 El servicio corre contra PostgreSQL (defecto, con Docker) o contra
 HSQLDB (sin Docker, perfil `hsqldb`). Elegir una opción.
 
+### Antes de arrancar: credenciales de Google
+
+Con cualquiera de las dos opciones, `GOOGLE_CLIENT_ID` y
+`GOOGLE_CLIENT_SECRET` son obligatorias: no tienen default y, si
+falta alguna, el arranque corta con un error que nombra la variable.
+Copiar la plantilla y completar las dos (descomentadas y sin comillas):
+
+```bash
+cp .env.example .env
+# en .env:
+# GOOGLE_CLIENT_ID=...
+# GOOGLE_CLIENT_SECRET=...
+```
+
+Las credenciales reales y la URI de redirección se dan de alta como
+indica `docs/despliegue-funnel-google.md`. Para probar solo lo anónimo
+(acortar, redirigir, QR) alcanza con cualquier valor no vacío, por
+ejemplo `GOOGLE_CLIENT_ID=pendiente`: la app arranca, pero «Entrar con
+Google» no va a funcionar hasta poner las credenciales de verdad.
+
 ### Opción A: sin Docker (HSQLDB)
 
 Dos terminales: una con el servidor HSQLDB y otra con el servicio.
@@ -399,7 +419,7 @@ corren aparte con Node y no intervienen en el build de Gradle:
 
 ```bash
 (cd src/test/js && node --test)    # QR web: PNG decodificado con UPNG+jsQR
-(cd extensiones && node --test)    # 38 pruebas: contrato, paquetes, QR
+(cd extensiones && node --test)    # complementos: contrato, paquetes, QR
 ```
 
 El procedimiento completo del QR está en
