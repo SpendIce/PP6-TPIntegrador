@@ -4,105 +4,145 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Acortador de enlaces</title>
+    <link rel="stylesheet" href="tema.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-    <!-- Sesión (issue #19): app.js muestra el acceso con Google o el
-         usuario con sesión principal y su cierre. -->
-    <div id="cuenta">
-        <a id="cuenta-entrar" class="button-link" href="/oauth2/authorization/google" hidden>
-            Entrar con Google
+<div class="shell">
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Acortador, inicio">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 17H7a5 5 0 0 1 0-10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg>
+            </span>
+            <span>Acortador</span>
         </a>
-        <span id="cuenta-usuario" hidden></span>
-        <button id="cuenta-cerrar-vinculadas" type="button" hidden>
-            Cerrar sesiones vinculadas
-        </button>
-        <button id="cuenta-salir" type="button" hidden>Cerrar sesión</button>
-    </div>
-    <p id="cuenta-mensaje" role="status" hidden></p>
-    <h1>Acortador de enlaces</h1>
-    <!-- Elección o cambio del namespace (issue #24). -->
-    <section id="namespace" hidden>
-        <h2 id="namespace-title">Elegí tu namespace</h2>
-        <p class="notice">
-            Es el nombre público de tus enlaces personales.
-        </p>
-        <form id="namespace-form" novalidate>
-            <label for="namespace-input">Namespace</label>
-            <div class="field-row">
-                <input id="namespace-input" name="namespace" type="text"
+        <!-- Sesión (issue #19): app.js muestra el acceso con Google o el
+             usuario con sesión principal y su cierre. -->
+        <div id="cuenta">
+            <span id="cuenta-usuario" hidden></span>
+            <button id="cuenta-cerrar-vinculadas" class="button-ghost" type="button" hidden>
+                Cerrar sesiones vinculadas
+            </button>
+            <button id="cuenta-salir" class="button-neutral" type="button" hidden>Cerrar sesión</button>
+            <a id="cuenta-entrar" class="button-link button-neutral" href="/oauth2/authorization/google" hidden>
+                Entrar con Google
+            </a>
+        </div>
+    </header>
+
+    <main class="panel">
+        <p id="cuenta-mensaje" class="callout callout-success" role="status" hidden></p>
+
+        <div class="intro">
+            <h1>Acortador de enlaces</h1>
+            <p class="lead">Pegá una dirección larga y obtené un enlace corto con su código QR.</p>
+        </div>
+
+        <form id="shorten-form" class="composer" novalidate>
+            <label class="visually-hidden" for="destination">Dirección a acortar</label>
+            <div class="field-row composer-main">
+                <input id="destination" name="destination" type="text" inputmode="url"
                        autocomplete="off" spellcheck="false"
-                       placeholder="juan">
-                <button id="namespace-submit" type="submit">Elegir</button>
+                       placeholder="https://ejemplo.com/documento-muy-largo">
+                <button type="submit">
+                    Acortar
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+            </div>
+            <!-- Alias personalizado (issue #21): con sesión principal y
+                 namespace elegido. Completo crea un enlace personal
+                 /{namespace}/{alias}; vacío crea un enlace acortado igual
+                 que en la etapa 1. -->
+            <div id="alias-personal" class="composer-extra" hidden>
+                <label for="alias-personalizado">Alias personalizado (opcional)</label>
+                <div class="field-row">
+                    <input id="alias-personalizado" name="aliasPersonalizado" type="text"
+                           autocomplete="off" spellcheck="false" maxlength="50"
+                           placeholder="mi-doc">
+                </div>
             </div>
         </form>
-        <p id="namespace-error" class="error" hidden></p>
-    </section>
-    <!-- Vinculación por QR (issue #22): sin sesión, la pantalla de
-         acceso muestra el QR que el celular escanea para aprobar desde
-         su sesión principal. El código vence a los 60 segundos y app.js
-         lo renueva antes de que pase; el estado se consulta cada 2
-         segundos hasta que la aprobación abre la sesión vinculada. -->
-    <section id="vinculacion" hidden>
-        <h2>Vinculá este dispositivo</h2>
-        <p class="notice">
-            Escaneá el QR con la cámara del celular en el que ya
-            iniciaste sesión para entrar acá sin escribir tu cuenta.
-        </p>
-        <figure id="vinculacion-figura">
-            <img id="vinculacion-qr" alt="QR para vincular este dispositivo">
-        </figure>
-        <p id="vinculacion-estado" class="notice"></p>
-    </section>
-    <section id="mi-namespace" hidden>
-        <h2>Mi namespace</h2>
-        <p id="namespace-actual" class="notice"></p>
-        <h3>Namespaces anteriores</h3>
-        <ul id="namespaces-anteriores"></ul>
-    </section>
-    <form id="shorten-form" novalidate>
-        <label for="destination">Dirección a acortar</label>
-        <div class="field-row">
-            <input id="destination" name="destination" type="text" inputmode="url"
-                   autocomplete="off" spellcheck="false"
-                   placeholder="https://ejemplo.com/documento-muy-largo">
-            <button type="submit">Acortar</button>
-        </div>
-        <!-- Alias personalizado (issue #21): con sesión principal y
-             namespace elegido. Completo crea un enlace personal
-             /{namespace}/{alias}; vacío crea un enlace acortado igual
-             que en la etapa 1. -->
-        <div id="alias-personal" hidden>
-            <label for="alias-personalizado">Alias personalizado (opcional)</label>
-            <div class="field-row">
-                <input id="alias-personalizado" name="aliasPersonalizado" type="text"
-                       autocomplete="off" spellcheck="false" maxlength="50"
-                       placeholder="mi-doc">
+        <p id="error" class="error callout callout-danger" role="alert" hidden></p>
+
+        <section id="result" class="result" aria-live="polite" hidden>
+            <div class="result-body">
+                <p class="section-label">Tu enlace</p>
+                <p class="short-url-line">
+                    <a id="short-url" href="#" target="_blank" rel="noopener"></a>
+                </p>
+                <p class="meta">Vence <time id="expires-at"></time></p>
+                <p id="reuse-notice" class="callout"></p>
+                <p class="result-actions">
+                    <a id="qr-download" class="button-link button-neutral" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+                        Descargar QR como PNG
+                    </a>
+                </p>
             </div>
-        </div>
-    </form>
-    <p id="error" class="error" hidden></p>
-    <section id="result" hidden>
-        <p>
-            Tu enlace:
-            <a id="short-url" href="#" target="_blank" rel="noopener"></a>
-        </p>
-        <p>Vence: <time id="expires-at"></time></p>
-        <p id="reuse-notice" class="notice"></p>
-        <figure id="qr-figure">
-            <img id="qr-image" alt="Código QR del enlace acortado">
-            <figcaption>El QR contiene tu enlace acortado.</figcaption>
-        </figure>
-        <p>
-            <a id="qr-download" class="button-link" download>Descargar QR como PNG</a>
-        </p>
-    </section>
-    <footer>
+            <figure id="qr-figure">
+                <div class="qr-plate">
+                    <img id="qr-image" alt="Código QR del enlace acortado">
+                </div>
+                <figcaption>El QR contiene tu enlace acortado.</figcaption>
+            </figure>
+        </section>
+
+        <section id="mi-namespace" class="group" hidden>
+            <div class="group-head">
+                <h2>Mi namespace</h2>
+                <p id="namespace-actual" class="notice"></p>
+            </div>
+            <h3 class="section-label">Namespaces anteriores</h3>
+            <ul id="namespaces-anteriores" class="rows"></ul>
+        </section>
+
+        <!-- Elección o cambio del namespace (issue #24). -->
+        <section id="namespace" class="group" hidden>
+            <div class="group-head">
+                <h2 id="namespace-title">Elegí tu namespace</h2>
+                <p class="notice">
+                    Es el nombre público de tus enlaces personales.
+                </p>
+            </div>
+            <form id="namespace-form" novalidate>
+                <label class="visually-hidden" for="namespace-input">Namespace</label>
+                <div class="field-row">
+                    <input id="namespace-input" name="namespace" type="text"
+                           autocomplete="off" spellcheck="false"
+                           placeholder="juan">
+                    <button id="namespace-submit" class="button-neutral" type="submit">Elegir</button>
+                </div>
+            </form>
+            <p id="namespace-error" class="error callout callout-danger" role="alert" hidden></p>
+        </section>
+
+        <!-- Vinculación por QR (issue #22): sin sesión, la pantalla de
+             acceso muestra el QR que el celular escanea para aprobar desde
+             su sesión principal. El código vence a los 60 segundos y app.js
+             lo renueva antes de que pase; el estado se consulta cada 2
+             segundos hasta que la aprobación abre la sesión vinculada. -->
+        <section id="vinculacion" class="group group-split" hidden>
+            <div class="group-head">
+                <h2>Vinculá este dispositivo</h2>
+                <p class="notice">
+                    Escaneá el QR con la cámara del celular en el que ya
+                    iniciaste sesión para entrar acá sin escribir tu cuenta.
+                </p>
+                <p id="vinculacion-estado" class="notice" role="status"></p>
+            </div>
+            <figure id="vinculacion-figura">
+                <div class="qr-plate">
+                    <img id="vinculacion-qr" alt="QR para vincular este dispositivo">
+                </div>
+            </figure>
+        </section>
+    </main>
+
+    <footer class="footer">
         <p>PP6 Acortador · Demostración académica de enlaces temporales y códigos QR.</p>
         <p><a href="privacidad.html">Privacidad</a> · <a href="condiciones.html">Condiciones de uso</a></p>
     </footer>
-</main>
+</div>
 <script src="vendor/qrcode.js"></script>
 <script src="qr-code.js"></script>
 <script src="vinculacion-timers.js"></script>

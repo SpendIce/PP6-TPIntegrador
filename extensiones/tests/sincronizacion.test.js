@@ -22,7 +22,14 @@ const SHARED_FILES = [
 const WEB_FILES = [
   "qr-code.js",
   "vendor/qrcode.js",
-  "vendor/qrcode-generator.LICENSE.txt"
+  "vendor/qrcode-generator.LICENSE.txt",
+  // Tema y fuentes de la web: la extension se ve igual que el sitio.
+  "tema.css",
+  "fonts/inter-latin.woff2",
+  "fonts/ibm-plex-mono-400-latin.woff2",
+  "fonts/ibm-plex-mono-500-latin.woff2",
+  "fonts/Inter.OFL.txt",
+  "fonts/IBMPlexMono.OFL.txt"
 ];
 
 test("chrome/ y firefox/ contienen copias identicas de sus fuentes", () => {
@@ -65,6 +72,15 @@ test("los paquetes no contienen archivos ajenos a las fuentes mas el manifiesto"
     walk(path.join(ROOT, browser));
     for (const file of files) {
       assert.ok(allowed.has(file.split(path.sep).join("/")), `${browser}: archivo inesperado ${file}`);
+    }
+  }
+});
+
+test("las licencias de las fuentes viajan dentro de cada paquete", () => {
+  for (const browser of ["chrome", "firefox"]) {
+    for (const license of ["Inter.OFL.txt", "IBMPlexMono.OFL.txt"]) {
+      const text = fs.readFileSync(path.join(ROOT, browser, "fonts", license), "utf8");
+      assert.match(text, /SIL Open Font License/, `${browser}: ${license} no es la OFL`);
     }
   }
 });

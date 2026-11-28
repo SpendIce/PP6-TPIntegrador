@@ -1,0 +1,356 @@
+/*
+ * Tema compartido por la web y las extensiones.
+ *
+ * Los valores siguen los tokens del kit neutral de Rune (Anomaly):
+ * rune-core/src/tok.rs y rune-kit/src/tokens/neutral.rs. Colores en
+ * OKLCH con el mismo tinte frío (hue 265), capas que se separan por
+ * luminosidad, anillos de 0.5px en lugar de bordes y tipografía Inter
+ * 13/20. Sigue `prefers-color-scheme`, como Rune.
+ *
+ * sincronizar.sh copia este archivo y fonts/ a cada paquete de
+ * extensión: las rutas de las fuentes son relativas a este CSS.
+ */
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+}
+
+:root {
+    color-scheme: light;
+
+    --font-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+    /* Superficies */
+    --bg-deep: oklch(0.958 0.004 265);
+    --bg-base: oklch(1 0 0);
+    --layer-01: oklch(0.975 0.003 265);
+    --layer-02: oklch(0.2 0.01 265 / 0.06);
+    --layer-03: oklch(0.2 0.01 265 / 0.1);
+    --hover: oklch(0.2 0.01 265 / 0.05);
+    --pressed: oklch(0.2 0.01 265 / 0.09);
+    --button-neutral: oklch(1 0 0);
+    --composer: oklch(1 0 0);
+
+    /* Texto e íconos */
+    --text-base: oklch(0.225 0.006 265);
+    --text-muted: oklch(0.5 0.01 265);
+    --text-faint: oklch(0.55 0.01 265);
+    --text-contrast: oklch(1 0 0);
+
+    /* Bordes */
+    --border-muted: oklch(0 0 0 / 0.07);
+    --border-base: oklch(0 0 0 / 0.1);
+    --border-strong: oklch(0 0 0 / 0.18);
+
+    /* Acento y foco (azul de Rune) */
+    --accent: oklch(0.56 0.17 256);
+    --focus: oklch(0.58 0.15 264);
+
+    /* Estados: bg / fg / borde, como StateColors */
+    --success-bg: oklch(0.95 0.04 150);
+    --success-fg: oklch(0.48 0.13 150);
+    --success-border: oklch(0.85 0.08 150);
+    --warning-bg: oklch(0.96 0.045 80);
+    --warning-fg: oklch(0.47 0.1 70);
+    --warning-border: oklch(0.86 0.08 80);
+    --danger-bg: oklch(0.95 0.035 25);
+    --danger-fg: oklch(0.5 0.17 25);
+    --danger-border: oklch(0.85 0.08 25);
+
+    /* Elevación: sombra con desplazamiento + anillo de 0.5px */
+    --shadow: oklch(0.2 0.02 265 / 0.16);
+    --shadow-soft: oklch(0.2 0.02 265 / 0.07);
+    --elev-raised: 0 1px 2px var(--shadow), 0 0 0 0.5px var(--border-base);
+    --elev-floating: 0 4px 8px var(--shadow-soft), 0 1px 2px var(--shadow), 0 0 0 0.5px var(--border-base);
+    --elev-button: 0 1px 1.5px var(--shadow), 0 0 0 0.5px var(--border-base);
+    --elev-contrast: 0 1px 1.5px var(--shadow);
+
+    /* Radios: 4 / 6 / 8 / 10 / 12 */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 10px;
+    --radius-panel: 12px;
+
+    /* Movimiento: entrada y salida CSS del kit */
+    --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --dur-enter: 150ms;
+    --dur-exit: 110ms;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --bg-deep: oklch(0.155 0.004 265);
+        --bg-base: oklch(0.205 0.005 265);
+        --layer-01: oklch(0.23 0.005 265);
+        --layer-02: oklch(1 0 0 / 0.05);
+        --layer-03: oklch(1 0 0 / 0.085);
+        --hover: oklch(1 0 0 / 0.04);
+        --pressed: oklch(1 0 0 / 0.07);
+        --button-neutral: oklch(0.275 0.006 265);
+        --composer: oklch(0.235 0.005 265);
+
+        --text-base: oklch(0.955 0.003 265);
+        --text-muted: oklch(0.72 0.008 265);
+        --text-faint: oklch(0.66 0.008 265);
+        --text-contrast: oklch(0.205 0.005 265);
+
+        --border-muted: oklch(1 0 0 / 0.055);
+        --border-base: oklch(1 0 0 / 0.08);
+        --border-strong: oklch(1 0 0 / 0.16);
+
+        --accent: oklch(0.72 0.14 256);
+        --focus: oklch(0.7 0.15 264);
+
+        --success-bg: oklch(0.3 0.04 150);
+        --success-fg: oklch(0.8 0.13 150);
+        --success-border: oklch(0.42 0.08 150);
+        --warning-bg: oklch(0.3 0.04 80);
+        --warning-fg: oklch(0.84 0.12 80);
+        --warning-border: oklch(0.44 0.08 80);
+        --danger-bg: oklch(0.3 0.05 25);
+        --danger-fg: oklch(0.78 0.13 25);
+        --danger-border: oklch(0.44 0.1 25);
+
+        --shadow: oklch(0 0 0 / 0.42);
+        --shadow-soft: oklch(0 0 0 / 0.28);
+    }
+}
+
+/* --- Base: lo que el navegador dibuja por su cuenta también lleva el tema --- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* El atributo `hidden` tiene que ganarle a cualquier `display` de clase:
+   la web y el popup lo usan para alternar secciones. */
+[hidden] {
+    display: none !important;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--border-strong) transparent;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 440;
+    letter-spacing: -0.003em;
+    color: var(--text-base);
+    background: var(--bg-deep);
+    caret-color: var(--accent);
+    accent-color: var(--accent);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss03";
+}
+
+::selection {
+    background: color-mix(in oklch, var(--accent) 28%, transparent);
+    color: var(--text-base);
+}
+
+a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklch, var(--accent) 45%, transparent);
+    transition: text-decoration-color var(--dur-enter) var(--ease-enter);
+}
+
+a:hover {
+    text-decoration-color: currentColor;
+}
+
+code,
+kbd,
+samp {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+time,
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- Botones: Contrast (acción principal) y Neutral (secundarias) --- */
+
+button,
+.button-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-lg);
+    font: inherit;
+    font-weight: 530;
+    line-height: 20px;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--text-contrast);
+    background: var(--text-base);
+    box-shadow: var(--elev-contrast);
+    transition:
+        background-color var(--dur-enter) var(--ease-enter),
+        box-shadow var(--dur-enter) var(--ease-enter),
+        transform var(--dur-exit) var(--ease-exit);
+}
+
+button:hover,
+.button-link:hover {
+    background: color-mix(in oklch, var(--text-base) 86%, var(--bg-base));
+}
+
+button:active,
+.button-link:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.5;
+    transform: none;
+}
+
+.button-neutral {
+    color: var(--text-base);
+    background: var(--button-neutral);
+    box-shadow: var(--elev-button);
+}
+
+.button-neutral:hover {
+    background: color-mix(in oklch, var(--button-neutral), var(--text-base) 6%);
+}
+
+.button-ghost {
+    color: var(--text-muted);
+    background: transparent;
+    box-shadow: none;
+}
+
+.button-ghost:hover {
+    color: var(--text-base);
+    background: var(--hover);
+}
+
+button svg,
+.button-link svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+
+/* --- Campos --- */
+
+input[type="text"],
+input[type="url"] {
+    width: 100%;
+    min-height: 32px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: var(--radius-lg);
+    font: inherit;
+    color: var(--text-base);
+    background: var(--layer-02);
+    box-shadow: inset 0 0 0 0.5px var(--border-muted);
+    transition: background-color var(--dur-enter) var(--ease-enter), box-shadow var(--dur-enter) var(--ease-enter);
+}
+
+input[type="text"]:hover,
+input[type="url"]:hover {
+    background: var(--layer-03);
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus {
+    outline: none;
+    background: var(--bg-base);
+    box-shadow: 0 0 0 1px var(--focus), 0 0 0 4px color-mix(in oklch, var(--focus) 22%, transparent);
+}
+
+input::placeholder {
+    color: var(--text-faint);
+    opacity: 1;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 530;
+    color: var(--text-muted);
+}
+
+/* --- Avisos con color de estado --- */
+
+.callout {
+    padding: 8px 10px;
+    border-radius: var(--radius-lg);
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--warning-fg);
+    background: var(--warning-bg);
+    box-shadow: inset 0 0 0 0.5px var(--warning-border);
+}
+
+.callout-success {
+    color: var(--success-fg);
+    background: var(--success-bg);
+    box-shadow: inset 0 0 0 0.5px var(--success-border);
+}
+
+.callout-danger {
+    color: var(--danger-fg);
+    background: var(--danger-bg);
+    box-shadow: inset 0 0 0 0.5px var(--danger-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+    }
+}

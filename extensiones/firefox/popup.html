@@ -3,60 +3,75 @@
 <head>
   <meta charset="utf-8">
   <title>Acortador de enlaces</title>
+  <link rel="stylesheet" href="tema.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <h1>Acortador de enlaces</h1>
+  <header class="bar">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 17H7a5 5 0 0 1 0-10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg>
+    </span>
+    <h1>Acortador de enlaces</h1>
+  </header>
 
-  <section id="account" hidden>
-    <p id="account-email" class="detail"></p>
-    <p id="account-namespace"></p>
-    <p id="namespace-notice" class="notice" hidden>Todavía no elegiste tu namespace. Elegilo en la web para crear enlaces personales; desde acá solo se crean enlaces acortados.</p>
+  <section id="account" class="block" hidden>
+    <div class="identity">
+      <p id="account-email" class="detail"></p>
+      <p id="account-namespace"></p>
+    </div>
+    <p id="namespace-notice" class="notice callout" hidden>Todavía no elegiste tu namespace. Elegilo en la web para crear enlaces personales; desde acá solo se crean enlaces acortados.</p>
     <label for="alias">Alias personalizado (opcional)</label>
     <input id="alias" type="text" spellcheck="false" autocomplete="off" maxlength="50" placeholder="vacío = enlace acortado">
     <div class="actions">
-      <button id="create-link" type="button">Crear enlace de la pestaña activa</button>
-      <button id="logout" type="button">Cerrar sesión</button>
+      <button id="create-link" class="grow" type="button">Crear enlace de la pestaña activa</button>
+      <button id="logout" class="button-ghost" type="button">Cerrar sesión</button>
     </div>
   </section>
 
-  <section id="login" hidden>
+  <section id="login" class="block" hidden>
     <p class="hint">Con sesión podés crear enlaces personales con alias propio. Iniciá sesión en la web (se abre en otra pestaña) y volvé a abrir este popup.</p>
     <div class="actions">
-      <button id="login-button" type="button">Iniciar sesión con Google</button>
+      <button id="login-button" class="button-neutral grow" type="button">Iniciar sesión con Google</button>
     </div>
   </section>
 
   <p id="status" role="status">Preparando…</p>
 
-  <section id="result" hidden>
+  <section id="result" class="card" hidden>
     <p class="destination" id="destination" title=""></p>
-    <p><a id="short-url" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+    <p class="short-url-line"><a id="short-url" href="#" target="_blank" rel="noopener noreferrer"></a></p>
     <p id="expires" class="detail"></p>
-    <p id="reuse-notice" class="detail notice"></p>
-    <img id="qr" alt="Código QR del enlace acortado" width="200" height="200">
+    <p id="reuse-notice" class="detail notice callout"></p>
+    <div class="qr-plate">
+      <img id="qr" alt="Código QR del enlace acortado" width="200" height="200">
+    </div>
     <div class="actions">
-      <button id="download-png" type="button">Descargar QR como PNG</button>
-      <button id="again" type="button" title="Crea una nueva asignación para la pestaña activa">Acortar de nuevo</button>
+      <button id="download-png" class="button-neutral grow" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        Descargar QR como PNG
+      </button>
+      <button id="again" class="button-ghost" type="button" title="Crea una nueva asignación para la pestaña activa">Acortar de nuevo</button>
     </div>
   </section>
 
-  <section id="error" hidden role="alert">
+  <section id="error" class="callout callout-danger" hidden role="alert">
     <p id="error-code" class="error-code"></p>
     <p id="error-message"></p>
-    <button id="retry" type="button">Reintentar</button>
+    <button id="retry" class="button-neutral" type="button">Reintentar</button>
     <p class="hint">Reintentar solicita una creación nueva: puede generar otra asignación para el mismo destino.</p>
   </section>
 
   <details id="settings">
     <summary>Dirección de la API</summary>
-    <label for="api-base">Origen del servicio</label>
-    <input id="api-base" type="url" spellcheck="false" placeholder="http://localhost:8080">
-    <div class="actions">
-      <button id="save-config" type="button">Guardar</button>
+    <div class="settings-body">
+      <label for="api-base">Origen del servicio</label>
+      <div class="actions">
+        <input id="api-base" type="url" spellcheck="false" placeholder="http://localhost:8080">
+        <button id="save-config" class="button-neutral" type="button">Guardar</button>
+      </div>
+      <p id="config-status" role="status"></p>
+      <p class="hint">Ejemplo LAN: http://192.168.1.50:8080. Si queda vacío, se usa el valor por defecto.</p>
     </div>
-    <p id="config-status" role="status"></p>
-    <p class="hint">Ejemplo LAN: http://192.168.1.50:8080. Si queda vacío, se usa el valor por defecto.</p>
   </details>
 
   <script src="vendor/qrcode.js"></script>

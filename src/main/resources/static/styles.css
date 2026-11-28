@@ -1,28 +1,139 @@
-* {
-    box-sizing: border-box;
+/*
+ * Estilos de las páginas de la web. Los tokens (colores, tipografía,
+ * elevación, botones y campos) vienen de tema.css, que se carga antes.
+ */
+
+/* --- Estructura: fondo profundo + panel elevado, como una app Rune --- */
+
+.shell {
+    width: min(44rem, 100%);
+    margin: 0 auto;
+    padding: 12px 16px 32px;
 }
 
-body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    background: #f4f5f7;
-    color: #1b1f24;
+.topbar {
     display: flex;
-    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    min-height: 56px;
+    padding: 8px 4px;
 }
 
-main {
-    width: min(40rem, 92vw);
-    margin-top: 12vh;
-    background: #ffffff;
-    border: 1px solid #d8dbe0;
-    border-radius: 10px;
-    padding: 2rem;
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-base);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    text-decoration: none;
 }
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-md);
+    color: var(--text-contrast);
+    background: var(--text-base);
+    box-shadow: var(--elev-contrast);
+}
+
+.brand-mark svg {
+    width: 16px;
+    height: 16px;
+}
+
+.panel {
+    padding: clamp(20px, 5vw, 40px);
+    border-radius: var(--radius-panel);
+    background: var(--bg-base);
+    box-shadow: var(--elev-raised);
+}
+
+.panel > * + * {
+    margin-top: 24px;
+}
+
+.footer {
+    padding: 20px 4px 0;
+    color: var(--text-faint);
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+.footer a {
+    color: var(--text-muted);
+    text-decoration-color: var(--border-strong);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* --- Tipografía --- */
 
 h1 {
-    margin-top: 0;
-    font-size: 1.5rem;
+    margin: 0;
+    font-size: clamp(22px, 4vw, 28px);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+h2 {
+    margin: 0;
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.lead {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.notice {
+    margin: 2px 0 0;
+    color: var(--text-muted);
+}
+
+.notice:empty {
+    display: none;
+}
+
+.section-label {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 12px;
+    font-weight: 530;
+}
+
+.callout {
+    margin: 0;
+}
+
+.callout:empty {
+    display: none;
 }
 
 /* --- Sesión con Google (issue #19) --- */
@@ -32,176 +143,357 @@ h1 {
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    gap: 0.75rem;
-    min-height: 2.4rem;
-    margin-bottom: 0.75rem;
-}
-
-#cuenta .button-link,
-#cuenta button {
-    margin-top: 0;
-    padding: 0.45rem 1rem;
-    font-size: 0.9rem;
-    white-space: nowrap;
+    gap: 6px;
+    min-height: 32px;
 }
 
 #cuenta-usuario {
-    color: #6a737d;
-    font-size: 0.9rem;
+    margin-right: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
     overflow-wrap: anywhere;
 }
 
 .field-row {
     display: flex;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
+    gap: 8px;
 }
 
-#destination,
-#namespace-input {
+/* --- Composer: el campo principal, como el de OpenCode --- */
+
+.composer {
+    border-radius: var(--radius-panel);
+    background: var(--composer);
+    box-shadow: var(--elev-floating);
+    transition: box-shadow var(--dur-enter) var(--ease-enter);
+}
+
+.composer:focus-within {
+    box-shadow: var(--elev-floating), 0 0 0 1px var(--focus), 0 0 0 4px color-mix(in oklch, var(--focus) 18%, transparent);
+}
+
+.composer-main {
+    align-items: center;
+    padding: 6px;
+}
+
+.composer input[type="text"],
+.composer input[type="text"]:hover,
+.composer input[type="text"]:focus {
+    background: transparent;
+    box-shadow: none;
+}
+
+#destination {
     flex: 1;
-    padding: 0.6rem 0.8rem;
-    border: 1px solid #b9bec7;
-    border-radius: 6px;
-    font-size: 1rem;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 15px;
 }
 
-/* --- Elección del namespace (issue #20) --- */
-
-#namespace {
-    margin-bottom: 1.5rem;
-    padding: 1rem;
-    border: 1px solid #d8dbe0;
-    border-radius: 6px;
-    background: #f8f9fa;
+.composer-main button {
+    min-height: 36px;
+    padding: 0 12px 0 14px;
 }
 
-#mi-namespace {
-    margin-bottom: 1.5rem;
-    padding: 1rem;
-    border: 1px solid #d8dbe0;
-    border-radius: 6px;
-    background: #f8f9fa;
+.composer-extra {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 6px 6px 6px 16px;
+    border-top: 0.5px solid var(--border-muted);
 }
 
-#mi-namespace li {
-    margin: 0.75rem 0;
+.composer-extra .field-row {
+    min-width: 0;
 }
 
-#mi-namespace li button {
-    padding: 0.35rem 0.7rem;
-    font-size: 0.9rem;
+#alias-personalizado {
+    font-family: var(--font-mono);
+    font-size: 12px;
 }
 
-#namespace h2 {
-    margin-top: 0;
-    font-size: 1.15rem;
+/* --- Resultado: el momento de la página --- */
+
+.result {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: start;
+    padding: 20px;
+    border-radius: var(--radius-panel);
+    background: var(--layer-01);
+    box-shadow: inset 0 0 0 0.5px var(--border-muted);
+    animation: result-in 320ms var(--ease-enter) both;
 }
 
-button {
-    padding: 0.6rem 1.2rem;
-    border: 0;
-    border-radius: 6px;
-    background: #2457c5;
-    color: #ffffff;
-    font-size: 1rem;
-    cursor: pointer;
+.result-body {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
 }
 
-button:hover {
-    background: #1c45a0;
+.result-body p {
+    margin: 0;
 }
 
-.error {
-    color: #a2121f;
-}
-
-.notice {
-    color: #6a737d;
-    font-size: 0.9rem;
-}
-
-#result {
-    margin-top: 1.5rem;
-    padding: 1rem;
-    border: 1px solid #d8dbe0;
-    border-radius: 6px;
-    background: #f8f9fa;
+.short-url-line {
     overflow-wrap: anywhere;
 }
 
-/* --- QR del enlace (issue #7) --- */
-
-#qr-figure {
-    margin: 1rem 0 0;
-    text-align: center;
+#short-url {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
 }
 
-#qr-image {
-    width: min(280px, 100%);
+.meta {
+    color: var(--text-muted);
+}
+
+.meta time {
+    color: var(--text-base);
+}
+
+.result-actions {
+    padding-top: 4px;
+}
+
+/* --- Placa de QR: siempre clara para que escanee bien --- */
+
+.qr-plate {
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    border-radius: var(--radius-xl);
+    background: oklch(1 0 0);
+    box-shadow: var(--elev-button);
+}
+
+.qr-plate img {
+    display: block;
+    width: 168px;
     height: auto;
     image-rendering: pixelated;
-    border: 1px solid #d8dbe0;
-    border-radius: 4px;
-    background: #ffffff;
+}
+
+#qr-figure,
+#vinculacion-figura {
+    margin: 0;
 }
 
 #qr-figure figcaption {
-    margin-top: 0.4rem;
-    color: #6a737d;
-    font-size: 0.85rem;
+    max-width: 188px;
+    margin-top: 8px;
+    color: var(--text-faint);
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+}
+
+.result .qr-plate {
+    animation: qr-develop 520ms 80ms var(--ease-enter) both;
+}
+
+@keyframes result-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+@keyframes qr-develop {
+    from {
+        opacity: 0;
+        filter: blur(6px);
+        clip-path: inset(0 0 100% 0 round 10px);
+    }
+    to {
+        clip-path: inset(0 0 0 0 round 10px);
+    }
+}
+
+/* --- Grupos de cuenta: filas sin caja, como Settings --- */
+
+.group {
+    padding-top: 24px;
+    border-top: 0.5px solid var(--border-muted);
+}
+
+.group-head {
+    margin-bottom: 12px;
+}
+
+.group form .field-row {
+    max-width: 28rem;
+}
+
+#namespace-input {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+#namespace-error {
+    margin-top: 10px;
+}
+
+#namespace-actual {
+    color: var(--text-base);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+#mi-namespace .section-label {
+    margin-bottom: 4px;
+}
+
+.rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rows:empty::after {
+    content: "Ninguno por ahora.";
+    display: block;
+    padding: 8px 0;
+    color: var(--text-faint);
+}
+
+.rows li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    min-height: 46px;
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--border-muted);
+    color: var(--text-faint);
+}
+
+.rows li:last-child {
+    border-bottom: 0;
+}
+
+.rows strong {
+    color: var(--text-base);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.rows .grace-remaining {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.rows button {
+    margin-left: auto;
+    min-height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+    color: var(--text-base);
+    background: var(--button-neutral);
+    box-shadow: var(--elev-button);
+}
+
+.rows button:hover {
+    background: color-mix(in oklch, var(--button-neutral), var(--text-base) 6%);
 }
 
 /* --- Vinculación por QR (issue #22) --- */
 
-#vinculacion {
-    margin-bottom: 1.5rem;
-    padding: 1rem;
-    border: 1px solid #d8dbe0;
-    border-radius: 6px;
-    background: #f8f9fa;
+.group-split {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
 }
 
-#vinculacion h2 {
-    margin-top: 0;
-    font-size: 1.15rem;
-}
-
-#vinculacion-figura {
-    margin: 1rem 0 0;
-    text-align: center;
-}
-
-#vinculacion-qr {
-    width: min(280px, 100%);
-    height: auto;
-    image-rendering: pixelated;
-    border: 1px solid #d8dbe0;
-    border-radius: 4px;
-    background: #ffffff;
+.group-split .group-head {
+    margin: 0;
 }
 
 #vinculacion-estado {
-    margin-bottom: 0;
+    margin-top: 12px;
+    color: var(--text-base);
 }
 
-/* El atributo `hidden` del HTML tiene que ganarle a cualquier `display`
-   de clase: la web lo usa para alternar el acceso y el usuario. */
-[hidden] {
-    display: none !important;
+/* --- Páginas de lectura (privacidad, condiciones) y vincular --- */
+
+.prose {
+    font-size: 14px;
+    line-height: 22px;
 }
 
-.button-link {
-    display: inline-block;
-    margin-top: 0.5rem;
-    padding: 0.6rem 1.2rem;
-    border-radius: 6px;
-    background: #2457c5;
-    color: #ffffff;
-    font-size: 1rem;
-    text-decoration: none;
+.prose > * {
+    max-width: 65ch;
 }
 
-.button-link:hover {
-    background: #1c45a0;
+.prose h1 {
+    margin-bottom: 20px;
+}
+
+.prose h2 {
+    margin: 32px 0 8px;
+}
+
+.prose p,
+.prose ul {
+    margin: 0 0 12px;
+    color: color-mix(in oklch, var(--text-base) 88%, var(--bg-base));
+}
+
+.prose li + li {
+    margin-top: 4px;
+}
+
+.prose > * + * {
+    margin-top: 0;
+}
+
+.back-link {
+    display: inline-flex;
+    margin-top: 12px;
+}
+
+.vincular-confirmar {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+}
+
+.vincular-confirmar p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 22px;
+}
+
+/* --- Pantallas angostas --- */
+
+@media (max-width: 560px) {
+    .result,
+    .group-split {
+        grid-template-columns: 1fr;
+    }
+
+    #qr-figure,
+    #vinculacion-figura {
+        justify-self: center;
+    }
+
+    .composer-extra {
+        grid-template-columns: 1fr;
+        padding-left: 12px;
+    }
+
+    .composer-main button {
+        padding: 0 12px;
+    }
 }

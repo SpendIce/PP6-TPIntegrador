@@ -27,6 +27,12 @@ Cada paquete además recibe el stack QR de la web (`src/main/resources/static/`)
 (qrcode-generator 1.4.4, Kazuhiko Arase, MIT) y su archivo de licencia. Hay
 un solo vendor y un solo encoder QR→PNG para todo el proyecto.
 
+También recibe el tema de la web: `tema.css` (tokens del kit neutral de
+Rune, de Anomaly: colores OKLCH, elevación, botones y campos; sigue el modo
+claro u oscuro del sistema) y `fonts/` con Inter e IBM Plex Mono en WOFF2,
+ambas bajo la SIL Open Font License, cuyos textos viajan junto a las
+fuentes. El popup solo agrega su composición en `popup.css`.
+
 `./sincronizar.sh` copia desde `compartido/` y desde `static/` hacia
 `chrome/` y `firefox/`, que solo agregan su `manifest.json`. Los tests
 verifican que las copias sean idénticas a las fuentes, byte a byte.
