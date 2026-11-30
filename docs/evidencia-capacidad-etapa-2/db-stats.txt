@@ -1,0 +1,11 @@
+      ?column?      |  count  
+--------------------+---------
+ assignments_total  | 2201
+ aliases_total      | 2201
+ active_assignments | 2201
+ proximo_indice     | 2201
+ asignacion_size    | 584 kB
+ alias_size         | 272 kB
+ database_size      | 8884 kB
+(7 rows)
+

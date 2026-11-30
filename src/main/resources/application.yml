@@ -13,6 +13,9 @@ spring:
     password: ${DB_PASSWORD:acortador}
   flyway:
     enabled: true
+    # Migraciones comunes a los dos motores más las variantes por motor
+    # ({vendor} = postgresql o hsqldb): hoy solo V7 tiene dos versiones.
+    locations: classpath:db/migration,classpath:db/motor/{vendor}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -32,8 +35,8 @@ spring:
             scope: openid, email, profile
   session:
     # Spring Session JDBC sobre las tablas de db/migration: el esquema lo
-    # versiona Flyway (y schema.sql en el perfil hsqldb), por eso la
-    # inicialización automática queda apagada.
+    # versiona Flyway en los dos perfiles, por eso la inicialización
+    # automática queda apagada.
     store-type: jdbc
     jdbc:
       initialize-schema: never

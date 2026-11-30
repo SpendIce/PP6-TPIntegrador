@@ -35,6 +35,10 @@ se borra.
 
 - Toda clase `*HttpTest` corre sobre PostgreSQL real (Testcontainers), nunca
   H2 ni mocks de repositorio (ADR-0004).
+- Las reglas que un service decide sin la base (formato del destino, del
+  alias o del namespace) tienen además una prueba unitaria `*ServiceTest` en el
+  paquete `service`: arma el service con `new`, asigna sus campos y, si recibe
+  un `EntityManager`, es un mock que solo verifica que la regla no lo usó.
 - Un comportamiento del contrato que la spec exige tiene prueba automatizada;
   "queda verificado a mano" solo vale para pasos físicamente humanos
   (instalación de complementos, celular, verificación visual), que se declaran

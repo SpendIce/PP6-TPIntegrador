@@ -15,7 +15,7 @@ Se prefirieron las sesiones persistidas frente a mantenerlas en memoria porque l
 - Con sesiones por cookie, Spring Security exige protección CSRF en los POST: la web y las extensiones deben obtener y enviar el token.
 - Las extensiones reutilizan la cookie de sesión de la web del mismo navegador. No se encontró documentación que garantice que Chrome y Firefox envíen esa cookie desde el popup, así que se prueba antes de implementar. Si falla en alguno, la extensión se trata como otro dispositivo: se vincula por QR y recibe un token propio que la API acepta como `Authorization: Bearer`.
 - Las suites HTTP inician sesión contra un proveedor OIDC simulado (`mock-oauth2-server`) en Testcontainers, con el flujo real de redirecciones, validación del token y sesión persistida. Se descartaron los helpers de MockMvc (`oidcLogin()`), que se saltean la vuelta del proveedor, la creación del usuario y la sesión real, y agregarían un segundo estilo de prueba al seam único del ADR 0006. El login con Google real se verifica solo en la prueba final manual.
-- Las tablas de Spring Session y las nuevas del modelo también deben traducirse a `db/hsqldb/schema.sql` (ADR 0005).
+- Las tablas de Spring Session y las nuevas del modelo también debían traducirse a `db/hsqldb/schema.sql` (ADR 0005). Desde el 2026-11-30 el perfil `hsqldb` corre las mismas migraciones con Flyway y esa traducción ya no existe.
 
 Acuerdos: respuestas Q2, Q3, Q4, Q13, Q14, Q16, R3, R3', R5, R6, R8', R9 y R10 de la entrevista de la etapa 2 iniciada el 2026-10-26; ver [requisitos de la etapa 2](../requisitos-etapa-2.md).
 

@@ -1,22 +1,20 @@
 # Perfil para correr sin Docker contra un servidor HSQLDB local
 # (./gradlew hsqldbServer en una terminal + ./gradlew bootRun -Phsqldb en otra).
-# En este perfil Flyway está deshabilitado: el esquema lo crea spring.sql.init
-# con db/hsqldb/schema.sql (traducción manual de las migraciones) y ddl-auto
-# queda en none. Usar el módulo flyway-database-hsqldb no se probó (ADR 0005).
+# Flyway aplica las mismas migraciones de db/migration que en PostgreSQL:
+# cada conexión activa el modo de compatibilidad PostgreSQL de HSQLDB, que
+# acepta TIMESTAMPTZ, TEXT y BYTEA (ADR 0005).
 spring:
   datasource:
     url: jdbc:hsqldb:hsql://localhost:9001/xdb
     driver-class-name: org.hsqldb.jdbc.JDBCDriver
     username: sa
     password:
-  flyway:
-    enabled: false
-  sql:
-    init:
-      mode: always
-      schema-locations: classpath:db/hsqldb/schema.sql
-      # El script es idempotente (IF NOT EXISTS / WHERE NOT EXISTS):
-      # un error de inicialización es un fallo real y aborta el arranque.
+    hikari:
+      connection-init-sql: SET DATABASE SQL SYNTAX PGS TRUE
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: validate
+    properties:
+      # TIMESTAMPTZ crea columnas TIMESTAMP WITH TIME ZONE; sin esto el
+      # dialecto HSQLDB espera TIMESTAMP para Instant y la validación falla.
+      hibernate.type.preferred_instant_jdbc_type: TIMESTAMP_WITH_TIMEZONE
