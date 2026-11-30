@@ -34,19 +34,38 @@ import java.time.format.DateTimeFormatter;
 @RestController
 class RedirectController {
 
+    /**
+     * Comparte la barra y el panel del resto de la web (tema.css y
+     * styles.css). Las hojas van con ruta absoluta porque la página
+     * también responde en {@code /{namespace}/{alias}}, donde una ruta
+     * relativa apuntaría dentro del namespace.
+     */
     private static final String NOT_FOUND_PAGE = """
             <!DOCTYPE html>
             <html lang="es">
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>Enlace no disponible</title>
+                <title>Enlace no disponible · PP6 Acortador</title>
+                <link rel="stylesheet" href="/tema.css">
+                <link rel="stylesheet" href="/styles.css">
             </head>
             <body>
-                <main>
+            <div class="shell">
+                <header class="topbar">
+                    <a class="brand" href="/" aria-label="Acortador, inicio">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 17H7a5 5 0 0 1 0-10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg>
+                        </span>
+                        <span>Acortador</span>
+                    </a>
+                </header>
+                <main class="panel prose">
                     <h1>Este enlace no existe o venció</h1>
                     <p>El enlace que buscás no existe o su vigencia terminó.</p>
+                    <p><a class="button-link back-link" href="/">Ir al acortador</a></p>
                 </main>
+            </div>
             </body>
             </html>
             """;

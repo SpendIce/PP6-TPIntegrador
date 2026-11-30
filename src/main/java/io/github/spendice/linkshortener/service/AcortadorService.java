@@ -431,8 +431,10 @@ public class AcortadorService {
         try {
             uri = new URI(destino);
         } catch (URISyntaxException e) {
+            // El motivo de URISyntaxException es texto interno de Java en
+            // inglés: el mensaje al usuario es el fijo del contrato.
             throw new InvalidDestinationException(Reason.MALFORMED_DESTINATION,
-                    "La URL de destino no tiene un formato válido: " + e.getReason());
+                    "La URL de destino no tiene un formato válido.");
         }
         String esquema = uri.getScheme();
         if (esquema == null || !(esquema.equalsIgnoreCase("http") || esquema.equalsIgnoreCase("https"))) {

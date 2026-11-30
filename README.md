@@ -34,6 +34,26 @@ según el shell (PowerShell: `$env:DB_PORT="55432"`; CMD: `set DB_PORT=55432`).
 El servicio corre contra PostgreSQL (defecto, con Docker) o contra
 HSQLDB (sin Docker, perfil `hsqldb`). Elegir una opción.
 
+### Antes de arrancar: credenciales de Google
+
+Con cualquiera de las dos opciones, `GOOGLE_CLIENT_ID` y
+`GOOGLE_CLIENT_SECRET` son obligatorias: no tienen default y, si
+falta alguna, el arranque corta con un error que nombra la variable.
+Copiar la plantilla y completar las dos (descomentadas y sin comillas):
+
+```bash
+cp .env.example .env
+# en .env:
+# GOOGLE_CLIENT_ID=...
+# GOOGLE_CLIENT_SECRET=...
+```
+
+Las credenciales reales y la URI de redirección se dan de alta como
+indica `docs/despliegue-funnel-google.md`. Para probar solo lo anónimo
+(acortar, redirigir, QR) alcanza con cualquier valor no vacío, por
+ejemplo `GOOGLE_CLIENT_ID=pendiente`: la app arranca, pero «Entrar con
+Google» no va a funcionar hasta poner las credenciales de verdad.
+
 ### Opción A: sin Docker (HSQLDB)
 
 Dos terminales: una con el servidor HSQLDB y otra con el servicio.
@@ -49,9 +69,10 @@ La tarea `hsqldbServer` persiste la base en `hsqldb-data/` (ignorada por
 git; borrarla para empezar de cero) y la apaga con `Ctrl+C`. El perfil
 `hsqldb` fija el datasource `jdbc:hsqldb:hsql://localhost:9001/xdb`,
 usuario `sa`, contraseña vacía (`application-hsqldb.yml`) y crea el
-esquema desde `db/hsqldb/schema.sql` con `spring.sql.init` — Flyway 11
-ya no soporta HSQLDB, así que en este perfil no corre Flyway ni
-`ddl-auto=validate`.
+esquema desde `db/hsqldb/schema.sql` con `spring.sql.init`, una
+traducción manual de las migraciones. En este perfil Flyway está
+deshabilitado y no corre `ddl-auto=validate`; usar el módulo
+`flyway-database-hsqldb` no se probó (ver ADR 0005).
 
 ### Opción B: PostgreSQL con Docker
 
@@ -399,7 +420,7 @@ corren aparte con Node y no intervienen en el build de Gradle:
 
 ```bash
 (cd src/test/js && node --test)    # QR web: PNG decodificado con UPNG+jsQR
-(cd extensiones && node --test)    # 38 pruebas: contrato, paquetes, QR
+(cd extensiones && node --test)    # complementos: contrato, paquetes, QR
 ```
 
 El procedimiento completo del QR está en
@@ -452,9 +473,11 @@ vencimiento. `ddl-auto=validate`: el esquema solo evoluciona por
 migraciones.
 
 El perfil `hsqldb` crea el mismo esquema traducido desde
-`src/main/resources/db/hsqldb/schema.sql` vía `spring.sql.init`
-(Flyway 11 no soporta HSQLDB): `VARCHAR(8192)` en lugar de `TEXT` y
-`TIMESTAMP` en lugar de `TIMESTAMPTZ`.
+`src/main/resources/db/hsqldb/schema.sql` vía `spring.sql.init`, una
+traducción manual de las migraciones con Flyway deshabilitado en ese
+perfil (el módulo `flyway-database-hsqldb` no se probó, ver ADR 0005):
+`VARCHAR(8192)` en lugar de `TEXT` y `TIMESTAMP` en lugar de
+`TIMESTAMPTZ`.
 
 ## Estructura del repositorio
 

@@ -76,6 +76,27 @@ class LinkApiHttpTest extends HttpApiFixture {
     }
 
     @Test
+    void la404UsaLasHojasDelTemaConRutaAbsoluta() throws Exception {
+        // Con ruta relativa, la misma página servida en /{namespace}/{alias}
+        // pediría /{namespace}/tema.css y quedaría sin estilos.
+        for (String ruta : List.of("/zz9", "/nadie/inexistente")) {
+            HttpResponse<String> response = get(ruta);
+            assertThat(response.statusCode()).isEqualTo(404);
+            assertThat(response.body())
+                    .contains("<link rel=\"stylesheet\" href=\"/tema.css\">")
+                    .contains("<link rel=\"stylesheet\" href=\"/styles.css\">")
+                    .contains("El enlace que buscás no existe o su vigencia terminó.")
+                    .contains("href=\"/\"");
+        }
+        for (String hoja : List.of("/tema.css", "/styles.css")) {
+            HttpResponse<String> response = get(hoja);
+            assertThat(response.statusCode()).isEqualTo(200);
+            assertThat(response.headers().firstValue("Content-Type")).hasValueSatisfying(
+                    tipo -> assertThat(tipo).startsWith("text/css"));
+        }
+    }
+
+    @Test
     void aliasVencidoDevuelveElMismo404() throws Exception {
         // La asignación se crea por API y se vence por SQL, como si su
         // hora ya hubiera pasado: no hay operación pública que la venza.

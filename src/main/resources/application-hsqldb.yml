@@ -1,7 +1,8 @@
 # Perfil para correr sin Docker contra un servidor HSQLDB local
 # (./gradlew hsqldbServer en una terminal + ./gradlew bootRun -Phsqldb en otra).
-# Flyway 11 no soporta HSQLDB: el esquema lo crea spring.sql.init con
-# db/hsqldb/schema.sql, por eso flyway queda deshabilitado y ddl-auto en none.
+# En este perfil Flyway está deshabilitado: el esquema lo crea spring.sql.init
+# con db/hsqldb/schema.sql (traducción manual de las migraciones) y ddl-auto
+# queda en none. Usar el módulo flyway-database-hsqldb no se probó (ADR 0005).
 spring:
   datasource:
     url: jdbc:hsqldb:hsql://localhost:9001/xdb

@@ -17,6 +17,12 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class DestinationValidationHttpTest extends HttpApiFixture {
 
+    private static final String MENSAJE_FORMATO_INVALIDO =
+            "La URL de destino no tiene un formato válido.";
+    private static final String MENSAJE_INTERNACIONALES =
+            "Los caracteres internacionales deben ir codificados"
+                    + " (percent-encoding o dominio punycode).";
+
     @Test
     void conservaElDestinoVerbatimEnPersistenciaYRedireccion() throws Exception {
         String destination = "https://usuario:cl%40ve@ejemplo.com:8443/ruta%20x%2Fy"
@@ -110,13 +116,27 @@ class DestinationValidationHttpTest extends HttpApiFixture {
     @Test
     void rechazaCaracteresInternacionalesCrudosYEscapesInvalidos() throws Exception {
         assertError(postJson("{\"destination\":\"https://ejemplo.com/sección\"}"),
-                "MALFORMED_DESTINATION");
+                "MALFORMED_DESTINATION", MENSAJE_INTERNACIONALES);
         assertError(postJson("{\"destination\":\"https://bücher.ch/\"}"),
-                "MALFORMED_DESTINATION");
+                "MALFORMED_DESTINATION", MENSAJE_INTERNACIONALES);
         assertError(postJson("{\"destination\":\"https://ejemplo.com/%zz\"}"),
-                "MALFORMED_DESTINATION");
+                "MALFORMED_DESTINATION", MENSAJE_FORMATO_INVALIDO);
         assertError(postJson("{\"destination\":\"https://ejemplo.com/colgado%\"}"),
-                "MALFORMED_DESTINATION");
+                "MALFORMED_DESTINATION", MENSAJE_FORMATO_INVALIDO);
+    }
+
+    @Test
+    void rechazaEspaciosSinCodificarConElMensajeDelContrato() throws Exception {
+        // El motivo de la excepción de parseo (p. ej. «Illegal character in
+        // path») es interno: el usuario recibe solo el texto del contrato.
+        assertError(postJson("{\"destination\":\"https://docs.ejemplo.com/carpeta compartida\"}"),
+                "MALFORMED_DESTINATION", MENSAJE_FORMATO_INVALIDO);
+        assertError(postJson("{\"destination\":\"docs ejemplo.com/carpeta compartida\"}"),
+                "MALFORMED_DESTINATION", MENSAJE_FORMATO_INVALIDO);
+        assertError(postJson("{\"destination\":\"https://ejemplo.com/a?q=dos palabras\"}"),
+                "MALFORMED_DESTINATION", MENSAJE_FORMATO_INVALIDO);
+        assertError(postJson("{\"destination\":\"https://ejemplo.com/a#sec ción\"}"),
+                "MALFORMED_DESTINATION", MENSAJE_INTERNACIONALES);
     }
 
     @Test
@@ -141,7 +161,7 @@ class DestinationValidationHttpTest extends HttpApiFixture {
                 CodigosDeAlias.indiceDelSiguienteCodigo(indiceAntes, List.of("api", "error")));
 
         assertError(postJson("{\"destination\":\"https://ejemplo.com/con espacios\"}"),
-                "MALFORMED_DESTINATION");
+                "MALFORMED_DESTINATION", MENSAJE_FORMATO_INVALIDO);
 
         assertThat(proximoIndice()).isEqualTo(indiceAntes);
         assertThat(countRows("alias")).isEqualTo(aliasAntes);

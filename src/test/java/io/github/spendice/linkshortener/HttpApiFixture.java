@@ -222,4 +222,15 @@ abstract class HttpApiFixture {
         assertThat(body.get("error").asText()).isEqualTo(expectedCode);
         assertThat(body.get("message").asText()).isNotBlank();
     }
+
+    /**
+     * Igual que {@link #assertError(HttpResponse, String)} y además exige
+     * el texto exacto del contrato, para que ningún detalle interno se
+     * filtre al mensaje que ve el usuario.
+     */
+    void assertError(HttpResponse<String> response, String expectedCode, String expectedMessage)
+            throws Exception {
+        assertError(response, expectedCode);
+        assertThat(json.readTree(response.body()).get("message").asText()).isEqualTo(expectedMessage);
+    }
 }

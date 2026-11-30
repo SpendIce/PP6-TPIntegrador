@@ -1,113 +1,302 @@
+/*
+ * Popup del complemento. Los tokens, botones y campos vienen de
+ * tema.css (copiado desde la web por sincronizar.sh): este archivo solo
+ * compone el popup como una ventana chica de una app Rune.
+ */
+
 body {
-  font-family: system-ui, sans-serif;
-  font-size: 14px;
   width: 360px;
+  padding: 0 14px 14px;
+  background: var(--bg-base);
+}
+
+p {
   margin: 0;
-  padding: 12px;
-  color: #1a1a1a;
+}
+
+/* --- Barra --- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 0 -14px 12px;
+  padding: 0 14px;
+  border-bottom: 0.5px solid var(--border-muted);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-md);
+  color: var(--text-contrast);
+  background: var(--text-base);
+  box-shadow: var(--elev-contrast);
+}
+
+.brand-mark svg {
+  width: 14px;
+  height: 14px;
 }
 
 h1 {
-  font-size: 16px;
-  margin: 0 0 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* --- Bloques --- */
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.identity {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--radius-lg);
+  background: var(--layer-02);
+}
+
+#account-email {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+#account-namespace {
+  font-weight: 530;
+}
+
+label {
+  margin-top: 2px;
 }
 
 #status {
-  color: #444;
-  margin: 8px 0;
-}
-
-.destination {
-  color: #555;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-  margin: 0 0 8px;
-}
-
-#short-url {
-  font-size: 16px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.detail {
-  margin: 4px 0;
-}
-
-.notice {
-  color: #7a4d00;
-  background: #fff4d6;
-  border-radius: 4px;
-  padding: 6px 8px;
-  font-size: 12px;
-}
-
-#qr {
-  display: block;
-  margin: 8px auto;
-  image-rendering: pixelated;
-  border: 1px solid #ddd;
+  margin: 4px 0 12px;
+  color: var(--text-muted);
 }
 
 .actions {
   display: flex;
-  gap: 8px;
-  margin: 8px 0;
+  gap: 6px;
+  align-items: center;
 }
 
-button {
-  cursor: pointer;
-  padding: 6px 10px;
-}
-
-#error {
-  border: 1px solid #c00;
-  border-radius: 4px;
-  background: #fdecec;
-  padding: 8px;
-  margin: 8px 0;
-}
-
-.error-code {
-  font-family: ui-monospace, monospace;
-  font-size: 12px;
-  color: #900;
-  margin: 0 0 4px;
-}
-
-#error-message {
-  margin: 0 0 8px;
+.grow {
+  flex: 1;
+  min-width: 0;
 }
 
 .hint {
-  font-size: 11px;
-  color: #666;
-  margin: 8px 0 0;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 16px;
 }
 
+#login .hint {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* --- Resultado --- */
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: var(--radius-panel);
+  background: var(--layer-01);
+  box-shadow: inset 0 0 0 0.5px var(--border-muted);
+  animation: card-in 260ms var(--ease-enter) both;
+}
+
+.destination {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.short-url-line {
+  overflow-wrap: anywhere;
+}
+
+#short-url {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.detail {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.callout:empty {
+  display: none;
+}
+
+#reuse-notice {
+  color: var(--warning-fg);
+}
+
+.qr-plate {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  margin: 4px 0;
+  padding: 10px;
+  border-radius: var(--radius-xl);
+  background: oklch(1 0 0);
+  box-shadow: var(--elev-button);
+  animation: qr-develop 480ms 60ms var(--ease-enter) both;
+}
+
+#qr {
+  display: block;
+  width: 172px;
+  height: 172px;
+  image-rendering: pixelated;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes qr-develop {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    clip-path: inset(0 0 100% 0 round 10px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 10px);
+  }
+}
+
+/* --- Error --- */
+
+#error {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+}
+
+.error-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+}
+
+#error-message {
+  color: var(--text-base);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+#error .hint {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* --- Ajustes --- */
+
 #settings {
-  margin-top: 12px;
-  border-top: 1px solid #ddd;
-  padding-top: 8px;
+  margin: 0 -14px;
+  padding: 0 14px;
+  border-top: 0.5px solid var(--border-muted);
 }
 
 #settings summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 530;
+  list-style: none;
   cursor: pointer;
-  font-weight: 600;
+}
+
+#settings summary::-webkit-details-marker {
+  display: none;
+}
+
+#settings summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--dur-enter) var(--ease-enter);
+}
+
+#settings[open] summary::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+#settings summary:hover {
+  color: var(--text-base);
+}
+
+.settings-body {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 4px;
 }
 
 #api-base,
 #alias {
-  box-sizing: border-box;
-  width: 100%;
-  margin: 6px 0;
-  padding: 6px;
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
 }
 
+#api-base {
+  flex: 1;
+  min-width: 0;
+}
+
 #config-status {
-  font-size: 12px;
-  margin: 4px 0;
   min-height: 1em;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+#config-status:empty {
+  min-height: 0;
+}
+
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }

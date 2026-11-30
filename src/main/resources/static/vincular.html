@@ -4,10 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Vincular dispositivo</title>
+    <link rel="stylesheet" href="/tema.css">
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<main>
+<div class="shell">
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Acortador, inicio">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 17H7a5 5 0 0 1 0-10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg>
+            </span>
+            <span>Acortador</span>
+        </a>
+    </header>
+<main class="panel">
     <h1>Vincular dispositivo</h1>
     <!-- Vinculación por QR (issue #22): es la página que abre el celular
          al escanear el QR del dispositivo que espera. Exige sesión (sin
@@ -15,16 +25,17 @@
          el usuario que aprobaría —namespace o email— y pide la acción
          explícita: solo el botón aprueba. -->
     <p id="vincular-cargando" class="notice">Consultando el código…</p>
-    <section id="vincular-confirmar" hidden>
+    <section id="vincular-confirmar" class="vincular-confirmar" hidden>
         <p>
             ¿Iniciar sesión en este dispositivo como
             <strong id="vincular-usuario"></strong>?
         </p>
         <button id="vincular-aprobar" type="button">Vincular</button>
     </section>
-    <p id="vincular-listo" class="notice" hidden></p>
-    <p id="vincular-error" class="error" hidden></p>
+    <p id="vincular-listo" class="callout callout-success" role="status" hidden></p>
+    <p id="vincular-error" class="error callout callout-danger" role="alert" hidden></p>
 </main>
+</div>
 <script src="/vincular.js"></script>
 </body>
 </html>
