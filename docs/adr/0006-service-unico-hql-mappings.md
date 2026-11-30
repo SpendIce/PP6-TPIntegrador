@@ -17,4 +17,6 @@ La motivación es pedagógica: que el comportamiento completo del sistema se pue
 
 Pedido: esquema de clase mostrado por el docente e issue #15 (2026-10-23).
 
+El 2026-11-30 se volvieron a sumar pruebas unitarias, sin cambiar la forma del service: `AcortadorServiceTest` y `CuentaServiceTest` crean el service con `new` en el mismo paquete, le asignan los campos que Spring inyectaría y prueban por los métodos públicos las reglas que se deciden antes de la base. Corren en milisegundos y sin Docker; lo que depende de la base sigue en las suites `*HttpTest`.
+
 El 2026-10-26, en la etapa 2, se agregó un segundo service para usuarios, namespaces y vinculación: ver el [ADR 0008](0008-segundo-service-cuentas.md).
