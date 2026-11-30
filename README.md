@@ -68,11 +68,12 @@ En Windows: `gradlew.bat hsqldbServer` y `gradlew.bat bootRun -Phsqldb`.
 La tarea `hsqldbServer` persiste la base en `hsqldb-data/` (ignorada por
 git; borrarla para empezar de cero) y la apaga con `Ctrl+C`. El perfil
 `hsqldb` fija el datasource `jdbc:hsqldb:hsql://localhost:9001/xdb`,
-usuario `sa`, contraseña vacía (`application-hsqldb.yml`) y crea el
-esquema desde `db/hsqldb/schema.sql` con `spring.sql.init`, una
-traducción manual de las migraciones. En este perfil Flyway está
-deshabilitado y no corre `ddl-auto=validate`; usar el módulo
-`flyway-database-hsqldb` no se probó (ver ADR 0005).
+usuario `sa`, contraseña vacía (`application-hsqldb.yml`). Flyway aplica
+las mismas migraciones que en PostgreSQL, con el modo de compatibilidad
+PostgreSQL de HSQLDB, y Hibernate valida el esquema igual que en el
+perfil por defecto (ver ADR 0005). Una `hsqldb-data/` creada antes del
+30 de noviembre de 2026 tiene el esquema sin historial de Flyway: hay que
+borrarla una vez.
 
 ### Opción B: PostgreSQL con Docker
 
@@ -472,12 +473,10 @@ alias. `V2__indice_vencimiento_asignacion.sql` agrega el índice de
 vencimiento. `ddl-auto=validate`: el esquema solo evoluciona por
 migraciones.
 
-El perfil `hsqldb` crea el mismo esquema traducido desde
-`src/main/resources/db/hsqldb/schema.sql` vía `spring.sql.init`, una
-traducción manual de las migraciones con Flyway deshabilitado en ese
-perfil (el módulo `flyway-database-hsqldb` no se probó, ver ADR 0005):
-`VARCHAR(8192)` en lugar de `TEXT` y `TIMESTAMP` en lugar de
-`TIMESTAMPTZ`.
+El perfil `hsqldb` corre las mismas migraciones. La única con dos
+versiones es V7, en `db/motor/postgresql/` y `db/motor/hsqldb/`:
+HSQLDB no acepta dos acciones en un mismo `ALTER TABLE`. Flyway toma la
+carpeta del motor por `{vendor}` (`spring.flyway.locations`).
 
 ## Estructura del repositorio
 

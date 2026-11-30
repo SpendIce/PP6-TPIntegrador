@@ -372,11 +372,12 @@ desde la sesión principal del celular, al estilo de WhatsApp:
   `DB_NAME`, `DB_USER`, `DB_PASSWORD`).
 - Alternativa sin Docker: el perfil `hsqldb` (`application-hsqldb.yml`) conecta
   con un servidor HSQLDB local (`jdbc:hsqldb:hsql://localhost:9001/xdb`, `sa`,
-  sin contraseña) levantado con `./gradlew hsqldbServer`. En el perfil Flyway
-  está deshabilitado: el esquema equivalente vive en `db/hsqldb/schema.sql`
-  (traducción manual de las migraciones) y lo aplica `spring.sql.init`, con
-  `ddl-auto=none`. Usar el módulo `flyway-database-hsqldb` no se probó
-  (ADR 0005).
+  sin contraseña) levantado con `./gradlew hsqldbServer`. Flyway aplica las
+  mismas migraciones con `flyway-database-hsqldb` y el modo de compatibilidad
+  PostgreSQL de HSQLDB (`SET DATABASE SQL SYNTAX PGS TRUE` en cada conexión);
+  solo V7 tiene una variante por motor en `db/motor/{vendor}`. Hibernate
+  valida el esquema (`ddl-auto=validate`) con `Instant` mapeado a
+  `TIMESTAMP WITH TIME ZONE` (ADR 0005).
 - Pruebas de integración: Testcontainers levanta `postgres:16.4-alpine`
   en tres grupos de contextos. `LinkApiHttpTest`,
   `ConcurrenciaHttpTest`, `CuentaServiceConcurrenciaTest`,
@@ -508,9 +509,10 @@ en cada resolución a partir de `namespace_anterior` (el nombre y su
 `grace_ends_at`), `usuario.namespace` (la nueva dirección) y
 `asignacion_personal` (el enlace y su vencimiento), sin estado propio.
 
-El perfil `hsqldb` traduce esas tablas a mano en
-`db/hsqldb/schema.sql` (mismos nombres y columnas; `BYTEA` se vuelve
-`LONGVARBINARY`), como manda el ADR 0005. Lo que el `CREATE TABLE IF NOT
+Hasta el 30 de noviembre de 2026 el perfil `hsqldb` traducía esas tablas
+a mano en `db/hsqldb/schema.sql`. Desde entonces corre las mismas
+migraciones con Flyway (ADR 0005) y lo que sigue en este párrafo es
+historia. Lo que el `CREATE TABLE IF NOT
 EXISTS` no alcanza a cubrir —la restricción única del namespace, la FK
 cíclica de `asignacion` y el `presentado_a` de V7— queda en `ALTER`s con
 `IF NOT EXISTS`: aplican una sola vez en bases nuevas y en las ya

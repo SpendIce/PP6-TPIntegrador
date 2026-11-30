@@ -14,8 +14,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * El perfil {@code hsqldb} (ADR 0005) tiene que seguir arrancando con la cadena
- * de seguridad de la etapa 2: Flyway deshabilitado, esquema desde
- * {@code db/hsqldb/schema.sql} y las rutas públicas respondiendo como antes.
+ * de seguridad de la etapa 2: Flyway aplica las migraciones de PostgreSQL
+ * (con la variante HSQLDB de V7), Hibernate valida el esquema y las rutas
+ * públicas responden como antes.
  * Usa HSQLDB en memoria para no depender de Docker ni del servidor local.
  */
 @SpringBootTest(

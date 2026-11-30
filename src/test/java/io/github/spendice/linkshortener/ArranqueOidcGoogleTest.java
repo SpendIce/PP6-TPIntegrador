@@ -62,8 +62,8 @@ class ArranqueOidcGoogleTest {
     }
 
     private ConfigurableApplicationContext startApp(Path env) {
-        // HSQLDB en memoria con el perfil hsqldb: sin Flyway, el esquema
-        // lo crea db/hsqldb/schema.sql (ADR 0005).
+        // HSQLDB en memoria con el perfil hsqldb: Flyway aplica las
+        // mismas migraciones que en PostgreSQL (ADR 0005).
         return new SpringApplicationBuilder(LinkShortenerApplication.class)
                 .profiles("hsqldb")
                 .run(

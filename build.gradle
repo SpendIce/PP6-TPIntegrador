@@ -30,6 +30,7 @@ dependencies {
     implementation 'org.springframework.session:spring-session-jdbc'
     implementation 'org.flywaydb:flyway-core'
     implementation 'org.flywaydb:flyway-database-postgresql'
+    implementation 'org.flywaydb:flyway-database-hsqldb'
     runtimeOnly 'org.postgresql:postgresql'
     runtimeOnly 'org.hsqldb:hsqldb'
 
